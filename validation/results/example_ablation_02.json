@@ -1,0 +1,57 @@
+{
+  "room": "Window classroom",
+  "example": true,
+  "revision": "b2b8fe52a15cb6a5a12a393851c9f7560e8dbf08",
+  "units": "score points",
+  "random_seeds": 50,
+  "comparisons": [
+    {
+      "budget": 150,
+      "original_score": -7.071967870545946,
+      "gain": {
+        "original": 0.0,
+        "random": 4.215504676623377,
+        "uniform": 5.310787522107454,
+        "back": 4.573725406214042,
+        "ceiling": 2.0660354362652864,
+        "roomtune": 5.615455153553283
+      },
+      "random_gain_ci95": [
+        4.0071952375287365,
+        4.4238141157180095
+      ]
+    },
+    {
+      "budget": 300,
+      "original_score": -7.071967870545946,
+      "gain": {
+        "original": 0.0,
+        "random": 6.869809486866811,
+        "uniform": 7.874503676256994,
+        "back": 7.021234014709765,
+        "ceiling": 4.530145585375312,
+        "roomtune": 8.543933288705498
+      },
+      "random_gain_ci95": [
+        6.637732872814533,
+        7.101886100919088
+      ]
+    },
+    {
+      "budget": 600,
+      "original_score": -7.071967870545946,
+      "gain": {
+        "original": 0.0,
+        "random": 10.011130482110392,
+        "uniform": 9.79747414651797,
+        "back": 9.733698270737968,
+        "ceiling": 9.816410590844972,
+        "roomtune": 11.761991991980423
+      },
+      "random_gain_ci95": [
+        9.890009959404322,
+        10.132251004816462
+      ]
+    }
+  ]
+}

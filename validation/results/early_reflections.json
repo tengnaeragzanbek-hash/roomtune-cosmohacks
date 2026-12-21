@@ -1,0 +1,20 @@
+{
+  "revision": "b2b8fe52a15cb6a5a12a393851c9f7560e8dbf08",
+  "bands_hz": [
+    500,
+    1000,
+    2000,
+    4000
+  ],
+  "count": 262,
+  "direct_error_ms": 0.0,
+  "max_delay_error_ms": 4.94682436169569e-06,
+  "max_path_error_db": 3.378763110276323e-06,
+  "reflected_sum_error_db": [
+    1.2311199254955966e-06,
+    1.2311199254955966e-06,
+    1.2311199254955966e-06,
+    1.2311199254955966e-06
+  ],
+  "passed": true
+}
