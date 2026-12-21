@@ -1,12 +1,12 @@
 // Illustrative inputs only. Run against a local checkout of the browser engine.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { root } from "./engine_root.mjs";
 const { optimize } = await import(new URL("engine/optimizer.ts", root));
 const { geometry } = await import(new URL("engine/geometry.ts", root));
 const { unfold } = await import(new URL("engine/paths.ts", root));
 const { prepare } = await import(new URL("engine/acoustics.ts", root));
 
-const rooms = [
+const rooms = process.argv[5] ? JSON.parse(readFileSync(process.argv[5], "utf8")).rooms : [
   { name: "Bare classroom", room: { size: [9, 6.5, 3.2] }, background: "normal" },
   { name: "Window classroom", room: {
     size: [8, 6, 3], surfaces: { floor: "hardwood", back: "brick" },

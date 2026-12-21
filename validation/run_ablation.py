@@ -83,7 +83,7 @@ def parse(data):
 
 
 def comparison(meta, rows, filename):
-    fig = sheet("03", "Treatment strategies", "How much does each plan improve the score?",
+    fig = sheet("03."+filename[-2:], "Treatment strategies", "How much does each plan improve the score?",
                 f"{meta['room']}   /   Gain over the original layout   /   Same spending cap per column",
                 "Whiskers show the 95% confidence interval for the random mean over 50 seeds. Actual spending can vary.",
                 demo=meta["example"])
@@ -117,7 +117,7 @@ def comparison(meta, rows, filename):
 
 def tornado(meta, sweep, filename):
     rows = sweep["factors"]
-    fig = sheet("04", "Sensitivity", "Which assumptions change speech clarity most?",
+    fig = sheet("04."+filename.split("_")[-2], "Sensitivity", "Which assumptions change speech clarity most?",
                 f"{meta['room']}   /   Fixed ${sweep['budget']:,.0f} plan   /   "
                 f"Reference mean U50 = {sweep['baseline_u50_db']:.2f} dB",
                 "Each row changes one input. The endpoints show modeled scenarios. They do not estimate statistical uncertainty.",

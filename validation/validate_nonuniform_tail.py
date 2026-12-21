@@ -2,7 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from common import BLUE, INK, RED, GRAY, ROOM, ROOT, SRC, MIC, hybrid, metrics, np, save, sheet
+from common import BLUE, INK, RED, GRAY, ROOM, ROOT, hybrid, metrics, np, save, sheet
+from room_input import coordinates
 
 ALPHA = [.05,.05,.35]
 
@@ -23,14 +24,15 @@ def main():
     parser.add_argument("input",nargs="?",type=Path,default=ROOT/"examples/engine.json")
     args = parser.parse_args()
     data = json.loads(args.input.read_text(encoding="utf-8"))
-    theory = formulas()
+    size, src, mic = coordinates(data)
+    theory = formulas(size)
     for key,x in theory.items():
         if not np.isclose(x,data["tail_s"][key],rtol=1e-8,atol=1e-10):
             raise ValueError(f"TypeScript mismatch for {key}, Python predicts {x}")
     runs = []
     for s in (0.,.05,.10,.20):
         for seed in range(2026,2031):
-            h = hybrid(ROOM,SRC,MIC,ALPHA,seed,scattering=s)
+            h = hybrid(size,src,mic,ALPHA,seed,scattering=s)
             runs.append(dict(scattering=s,seed=seed,**metrics(h,16000)))
     values = np.array([x["rt60_s"] for x in runs]).reshape(-1,5)
     med = np.median(values,axis=1)
@@ -40,7 +42,7 @@ def main():
     for s,m,l,u in zip([0,.05,.1,.2],med,lo,hi):
         print(f"{s:.2f}   {m:.3f}   {l:.3f}   {u:.3f} s")
     fig = sheet("02","Nonuniform absorption","Why whole-room Eyring misses sideways echo",
-        "9 × 6.5 × 3.2 m   /   Wall α = 0.05   /   Floor and ceiling α = 0.35   /   Empty room, no air loss",
+        " × ".join(f"{v:g}" for v in size)+" m   /   Wall α = 0.05   /   Floor and ceiling α = 0.35   /   Empty room, no air loss",
         "Whiskers span five seeds at 20,000 rays each. Compare the specular case (0%) with the three scattering scenarios.")
     ax = fig.add_axes([.207,.207,.714,.505])
     labels = ["Sabine","Eyring","Arau-Puchades","Fitzroy","Hybrid   /   0%","Hybrid   /   5%",
@@ -58,7 +60,7 @@ def main():
     ax.invert_yaxis()
     ax.grid(axis="x")
     save(fig,"nonuniform_tail",dict(revision=data.get("revision"),formula_s=theory,
-         room_m=ROOM,alpha=ALPHA,rays_per_run=20000,simulations=runs))
+         room_m=size,source_m=src,receiver_m=mic,alpha=ALPHA,rays_per_run=20000,simulations=runs))
 
 
 if __name__=="__main__":
