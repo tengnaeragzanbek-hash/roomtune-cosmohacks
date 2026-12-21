@@ -1,0 +1,40 @@
+{
+  "name": "Concrete Corner Classroom",
+  "size": [
+    9,
+    6.5,
+    3.2
+  ],
+  "rows": 5,
+  "cols": 5,
+  "count": 25,
+  "clothing": "winter",
+  "background": "openWindow",
+  "budget": 200,
+  "mode": "lecture",
+  "wall": "concrete",
+  "floor": "concrete",
+  "ceiling": "concrete",
+  "window": "single",
+  "windowSpan": 76,
+  "door": "right",
+  "board": "black",
+  "hvac": "left",
+  "street": true,
+  "hall": false,
+  "profiles": [
+    {
+      "betterEar": "left"
+    },
+    {
+      "betterEar": "right"
+    },
+    {
+      "wheelchair": true
+    }
+  ],
+  "target": 0.6,
+  "earHeuristic": true,
+  "prices": {},
+  "facingBoard": false
+}

@@ -1,0 +1,30 @@
+{
+  "name": "IB Seminar Room",
+  "size": [
+    8,
+    7,
+    3
+  ],
+  "rows": 4,
+  "cols": 5,
+  "count": 20,
+  "clothing": "light",
+  "background": "group",
+  "budget": 300,
+  "mode": "group",
+  "wall": "concrete",
+  "floor": "concrete",
+  "ceiling": "concrete",
+  "window": "double",
+  "windowSpan": 96,
+  "door": "back",
+  "board": "black",
+  "hvac": "right",
+  "street": false,
+  "hall": true,
+  "profiles": [],
+  "target": 0.6,
+  "earHeuristic": true,
+  "prices": {},
+  "facingBoard": false
+}

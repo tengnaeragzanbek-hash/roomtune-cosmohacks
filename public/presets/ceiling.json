@@ -1,0 +1,30 @@
+{
+  "name": "The Ceiling-Only Trap",
+  "size": [
+    9,
+    6.5,
+    3.2
+  ],
+  "rows": 5,
+  "cols": 5,
+  "count": 0,
+  "clothing": "light",
+  "background": "quiet",
+  "budget": 200,
+  "mode": "lecture",
+  "wall": "concrete",
+  "floor": "concrete",
+  "ceiling": "treated",
+  "window": "none",
+  "windowSpan": 76,
+  "door": "none",
+  "board": "none",
+  "hvac": "none",
+  "street": false,
+  "hall": false,
+  "profiles": [],
+  "target": 0.6,
+  "earHeuristic": true,
+  "prices": {},
+  "facingBoard": false
+}
