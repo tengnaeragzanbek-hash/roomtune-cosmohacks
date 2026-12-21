@@ -1,0 +1,57 @@
+{
+  "room": "Bare classroom",
+  "example": true,
+  "revision": "b2b8fe52a15cb6a5a12a393851c9f7560e8dbf08",
+  "units": "score points",
+  "random_seeds": 50,
+  "comparisons": [
+    {
+      "budget": 150,
+      "original_score": -8.120658085014192,
+      "gain": {
+        "original": 0.0,
+        "random": 3.723491186260368,
+        "uniform": 4.773018112363575,
+        "back": 2.697492976316579,
+        "ceiling": 2.8053955289574164,
+        "roomtune": 4.909522775778221
+      },
+      "random_gain_ci95": [
+        3.557615331684433,
+        3.889367040836305
+      ]
+    },
+    {
+      "budget": 300,
+      "original_score": -8.120658085014192,
+      "gain": {
+        "original": 0.0,
+        "random": 6.5168920242828445,
+        "uniform": 7.44363981851264,
+        "back": 6.799782842935678,
+        "ceiling": 4.734175127811621,
+        "roomtune": 8.074878379007698
+      },
+      "random_gain_ci95": [
+        6.376354314707129,
+        6.657429733858559
+      ]
+    },
+    {
+      "budget": 600,
+      "original_score": -8.120658085014192,
+      "gain": {
+        "original": 0.0,
+        "random": 10.598097802806782,
+        "uniform": 11.766205067023508,
+        "back": 11.494182502174027,
+        "ceiling": 11.381328939922383,
+        "roomtune": 12.73971904134494
+      },
+      "random_gain_ci95": [
+        10.466844003824077,
+        10.72935160178948
+      ]
+    }
+  ]
+}

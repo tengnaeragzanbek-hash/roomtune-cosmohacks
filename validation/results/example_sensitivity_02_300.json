@@ -1,0 +1,37 @@
+{
+  "room": "Window classroom",
+  "example": true,
+  "revision": "b2b8fe52a15cb6a5a12a393851c9f7560e8dbf08",
+  "budget": 300,
+  "baseline_u50_db": 3.096102313868682,
+  "factors": [
+    {
+      "label": "Absorption scale",
+      "low": 0.8,
+      "high": 1.2,
+      "low_db": -1.601587287918295,
+      "high_db": 1.0877932118751716
+    },
+    {
+      "label": "Background offset (dB)",
+      "low": -3,
+      "high": 3,
+      "low_db": 0.4729890965930088,
+      "high_db": -0.8015430454581227
+    },
+    {
+      "label": "Teacher at 1 m (dB)",
+      "low": 60,
+      "high": 66,
+      "low_db": -0.8015430454581227,
+      "high_db": 0.4729890965930088
+    },
+    {
+      "label": "Students",
+      "low": 16,
+      "high": 20,
+      "low_db": -0.2547814309967613,
+      "high_db": 0.0
+    }
+  ]
+}
