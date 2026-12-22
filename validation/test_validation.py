@@ -6,6 +6,8 @@ from common import ROOT, metrics, np
 from run_ablation import DEFAULT, parse
 from validate_early_reflections import compare
 from validate_nonuniform_tail import formulas
+from room_input import coordinates
+from uncertainty_calibration import samples, summarize
 
 
 class AcousticsTests(unittest.TestCase):
@@ -43,6 +45,29 @@ class AcousticsTests(unittest.TestCase):
         self.assertAlmostEqual(result["c50_db"], 10*np.log10(10**.3-1), places=7)
         with self.assertRaises(ValueError):
             metrics(np.zeros(fs), fs)
+
+
+class SweepTests(unittest.TestCase):
+    def test_invalid_microphone(self):
+        for p in ([1, 1, 1], [8, 1, 1], [1, np.nan, 1]):
+            with self.assertRaises(ValueError):
+                coordinates(dict(room_m=[8, 6, 3], source_m=[1, 1, 1], receiver_m=p))
+
+    def test_repeatable_draws_and_bounds(self):
+        draws = samples(500, 1234, 20)
+        self.assertEqual(draws, samples(500, 1234, 20))
+        self.assertEqual({r["clothing"] for r in draws}, {"winter", "light"})
+        for d in draws:
+            self.assertTrue(.8 <= d["alphaScale"] <= 1.2 and 16 <= d["students"] <= 20)
+            self.assertTrue(abs(d["noiseOffset"]) <= 3 and 0 <= d["scattering"] <= .2)
+        with self.assertRaises(ValueError):
+            samples(499, 0, 0)
+
+    def test_interval_position_matters(self):
+        result = summarize(np.arange(101), {"aligned": [5,95], "shifted": [6,99]})
+        self.assertEqual(result["aligned"]["status"], "PASS")
+        self.assertEqual(result["shifted"]["status"], "WARN")
+        self.assertEqual(result["aligned"]["fraction_inside"], 91/101)
 
 
 class BenchmarkTests(unittest.TestCase):

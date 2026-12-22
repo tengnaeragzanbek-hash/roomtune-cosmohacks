@@ -1,5 +1,7 @@
 # RoomTune offline validation
 
+See the [validation report](VALIDATION_REPORT.md) for the live TypeScript parity checks, Monte Carlo comparison, room input format and chart recommendations. The two live checks require Node 24 and a RoomTune checkout alongside the Python environment.
+
 **Screening and planning only.** These checks cover a few controlled rooms. RoomTune is uncalibrated and cannot replace ISO 3382 measurements or audiological assessment. This folder runs independently of the website.
 
 ## What the checks show

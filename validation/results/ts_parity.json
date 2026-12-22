@@ -1,0 +1,305 @@
+{
+  "room": {
+    "room_m": [
+      9.0,
+      6.5,
+      3.2
+    ],
+    "source_m": [
+      1.2,
+      3.1,
+      1.55
+    ],
+    "receiver_m": [
+      6.8,
+      4.35,
+      1.2
+    ],
+    "students": 20
+  },
+  "thresholds": {
+    "early": "PASS if matched, timing <= 0.01 ms, absolute path and sum error < 0.5 dB",
+    "formula": "PASS if all four tail times and edge AP errors <= 1e-8 s",
+    "geometry": "PASS if area error <= 1e-7 m\u00b2 and 24-40 editable zones",
+    "budgets": "PASS if cost is within cap, no zones at $0 and finite optimizer scores",
+    "limits": "WARN if span < 1.2 m or early window truncated",
+    "hybrid": "WARN if AP differs by > 20% of the simulated median (diagnostic only)",
+    "failure": "FAIL on failed parity or budget checks, invalid numbers or missing events"
+  },
+  "checks": {
+    "early": {
+      "status": "PASS",
+      "revision": "live TypeScript",
+      "bands_hz": [
+        500,
+        1000,
+        2000,
+        4000
+      ],
+      "room_m": [
+        9.0,
+        6.5,
+        3.2
+      ],
+      "source_m": [
+        1.2,
+        3.1,
+        1.55
+      ],
+      "receiver_m": [
+        6.8,
+        4.35,
+        1.2
+      ],
+      "count": 262,
+      "direct_error_ms": 0.0,
+      "max_delay_error_ms": 4.94682436169569e-06,
+      "max_path_error_db": 3.378763110276323e-06,
+      "reflected_sum_error_db": [
+        1.2311199254955966e-06,
+        1.2311199254955966e-06,
+        1.2311199254955966e-06,
+        1.2311199254955966e-06
+      ]
+    },
+    "tail_formulas": {
+      "status": "PASS",
+      "max_error_s": 4.440892098500626e-16,
+      "python_s": {
+        "sabine": 0.6564844260509693,
+        "eyring": 0.5840119331104198,
+        "ap": 0.8591546594976662,
+        "fitzroy": 1.4221390929006532
+      },
+      "typescript_s": {
+        "sabine": 0.6564844260509693,
+        "eyring": 0.5840119331104198,
+        "ap": 0.8591546594976666,
+        "fitzroy": 1.4221390929006537
+      },
+      "schroeder_hz": 135.4917176244435
+    },
+    "hybrid": {
+      "status": "WARN",
+      "rays": 20000,
+      "scattering": 0,
+      "median_s": 3.4508547562958176,
+      "relative_gap": 0.7510313472538347,
+      "runs": [
+        {
+          "seed": 2026,
+          "rt60_s": 3.4356352266430124,
+          "fit_r2": 0.9936819134588147,
+          "c50_db": -0.670798182089778,
+          "onset_sample": 307
+        },
+        {
+          "seed": 2027,
+          "rt60_s": 3.45481777537849,
+          "fit_r2": 0.9919433344689517,
+          "c50_db": -1.0885218268231807,
+          "onset_sample": 307
+        },
+        {
+          "seed": 2028,
+          "rt60_s": 3.4600931759893987,
+          "fit_r2": 0.9940133298432162,
+          "c50_db": -1.0053281851648503,
+          "onset_sample": 307
+        },
+        {
+          "seed": 2029,
+          "rt60_s": 3.4508547562958176,
+          "fit_r2": 0.9933399256762012,
+          "c50_db": -1.074051739645604,
+          "onset_sample": 307
+        },
+        {
+          "seed": 2030,
+          "rt60_s": 3.4288571299591792,
+          "fit_r2": 0.9920061865036477,
+          "c50_db": -0.7499051949813168,
+          "onset_sample": 307
+        }
+      ]
+    },
+    "empty": {
+      "status": "PASS",
+      "max_ap_error_s": 1.7763568394002505e-15,
+      "area_error_m2": 0.0,
+      "size": [
+        9,
+        6.5,
+        3.2
+      ],
+      "students": 0,
+      "clothing": "light",
+      "zoneCount": 31,
+      "minSpan": 0.8960000000000004,
+      "area": 216.2,
+      "truncated": false,
+      "u50": -6.172123619827977,
+      "ap": [
+        2.7177871295586735,
+        2.7177871295586735,
+        2.7177871295586735,
+        2.7177871295586735
+      ]
+    },
+    "empty_span": {
+      "status": "WARN",
+      "message": "Smallest editable span 0.896 m"
+    },
+    "light": {
+      "status": "PASS",
+      "max_ap_error_s": 6.661338147750939e-16,
+      "area_error_m2": 0.0,
+      "size": [
+        9,
+        6.5,
+        3.2
+      ],
+      "students": 20,
+      "clothing": "light",
+      "zoneCount": 31,
+      "minSpan": 0.8960000000000004,
+      "area": 216.2,
+      "truncated": false,
+      "u50": -3.976314570888558,
+      "ap": [
+        1.921732887338824,
+        1.7932342096091518,
+        1.6711381171824191,
+        1.6051211248947561
+      ]
+    },
+    "light_span": {
+      "status": "WARN",
+      "message": "Smallest editable span 0.896 m"
+    },
+    "winter": {
+      "status": "PASS",
+      "max_ap_error_s": 6.661338147750939e-16,
+      "area_error_m2": 0.0,
+      "size": [
+        9,
+        6.5,
+        3.2
+      ],
+      "students": 20,
+      "clothing": "winter",
+      "zoneCount": 31,
+      "minSpan": 0.8960000000000004,
+      "area": 216.2,
+      "truncated": false,
+      "u50": -3.591941764690191,
+      "ap": [
+        1.744762560102645,
+        1.643894468900962,
+        1.5454762400203983,
+        1.4912311010945007
+      ]
+    },
+    "winter_span": {
+      "status": "WARN",
+      "message": "Smallest editable span 0.896 m"
+    },
+    "glass": {
+      "status": "PASS",
+      "max_ap_error_s": 2.6645352591003757e-15,
+      "area_error_m2": 0.0,
+      "size": [
+        9,
+        6.5,
+        3.2
+      ],
+      "students": 0,
+      "clothing": "light",
+      "zoneCount": 31,
+      "minSpan": 0.8960000000000004,
+      "area": 216.2,
+      "truncated": false,
+      "u50": -6.5788932617303635,
+      "ap": [
+        2.8882537170696994,
+        2.8882537170696994,
+        2.9949127328574936,
+        2.9949127328574936
+      ]
+    },
+    "glass_span": {
+      "status": "WARN",
+      "message": "Smallest editable span 0.896 m"
+    },
+    "tiny": {
+      "status": "PASS",
+      "max_ap_error_s": 0.0,
+      "area_error_m2": 1.4210854715202004e-14,
+      "size": [
+        3,
+        2.8,
+        2.5
+      ],
+      "students": 0,
+      "clothing": "light",
+      "zoneCount": 25,
+      "minSpan": 0.46666666666666634,
+      "area": 45.79999999999998,
+      "truncated": false,
+      "u50": -2.9060620277178466,
+      "ap": [
+        1.4391932041044166,
+        1.4391932041044166,
+        1.4391932041044166,
+        1.4391932041044166
+      ]
+    },
+    "tiny_span": {
+      "status": "WARN",
+      "message": "Smallest editable span 0.467 m"
+    },
+    "gym": {
+      "status": "PASS",
+      "max_ap_error_s": 8.881784197001252e-16,
+      "area_error_m2": 0,
+      "size": [
+        32,
+        19,
+        8
+      ],
+      "students": 0,
+      "clothing": "light",
+      "zoneCount": 31,
+      "minSpan": 2.24,
+      "area": 2032,
+      "truncated": true,
+      "u50": -17.97112603465038,
+      "ap": [
+        7.51337638522183,
+        7.51337638522183,
+        7.51337638522183,
+        7.51337638522183
+      ]
+    },
+    "gym_window": {
+      "status": "WARN",
+      "message": "80 ms absolute cutoff clips the direct-relative 50 ms window"
+    },
+    "budget_0": {
+      "status": "PASS",
+      "budget": 0,
+      "cost": 0,
+      "zones": 0,
+      "score": -12.408664927051927,
+      "truncated": false
+    },
+    "budget_1000000": {
+      "status": "PASS",
+      "budget": 1000000,
+      "cost": 2134.309,
+      "zones": 28,
+      "score": 11.786360392683351,
+      "truncated": false
+    }
+  }
+}
